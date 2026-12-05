@@ -1,0 +1,216 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.3cm, right=2.3cm, headheight=15pt, headsep=0.75cm, footskip=1.05cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+\definecolor{accent}{HTML}{1B365D}
+\definecolor{tealaccent}{HTML}{0D9488}
+\definecolor{muted}{HTML}{4A5568}
+\definecolor{rulegray}{HTML}{CBD5E0}
+\definecolor{boxbg}{HTML}{F7FAFC}
+
+% Section formatting
+\titleformat{\section}
+    {\large\bfseries\color{accent}}
+    {\color{tealaccent}\thesection.}
+    {0.55em}
+    {}
+    [\vspace{0.25em}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{1.5em}{0.65em}
+
+% Table of contents styling
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{3.5pt}
+\renewcommand{\cftsecfont}{\small\bfseries\color{accent}}
+\renewcommand{\cftsecpagefont}{\small\color{muted}}
+
+% Caption styling
+\DeclareCaptionFont{accentbf}{\color{accent}\bfseries}
+\DeclareCaptionFont{mutedtxt}{\color{muted}}
+\captionsetup{
+    font={small, mutedtxt},
+    labelfont={accentbf},
+    labelsep=period,
+    justification=justified,
+    singlelinecheck=false,
+    skip=8pt
+}
+
+% List and table spacing
+\setlist[enumerate]{itemsep=0.45em, topsep=0.4em, leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.22}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Critical Review}\;\textbar\;HBV HLA Class I Immunopeptidome \& TAPBPR}
+\fancyhead[R]{\footnotesize\color{muted}Sinharay et al. (2026)}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\footnotesize\color{muted}\thepage\ of \pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\headrule}{}
+}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=tealaccent,
+    citecolor=accent,
+    pdftitle={Modulation of the Hepatitis B Virus HLA Class I Immunopeptidome by TAPBPR: A Critical Analysis of Sinharay et al. (2026)},
+    pdfsubject={Critical Review of Sinharay et al. (2026), Frontiers in Immunology}
+}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\thispagestyle{plain}
+
+{\footnotesize\bfseries\color{tealaccent}CRITICAL ANALYSIS \quad\textbar\quad VIRAL IMMUNOLOGY \& ANTIGEN PRESENTATION}\par
+\vspace{0.35em}
+{\raggedright\LARGE\bfseries\color{accent} Modulation of the Hepatitis B Virus HLA Class I Immunopeptidome by TAPBPR: A Critical Analysis of Sinharay et al. (2026)\par}
+\vspace{0.5em}
+{\small\color{muted}Critical Review of Sinharay et al.\ (2026), \textit{Frontiers in Immunology}, 17, 1892820 \quad\textbar\quad \href{https://doi.org/10.3389/fimmu.2026.1892820}{doi:10.3389/fimmu.2026.1892820}}\par
+\vspace{0.25em}
+{\footnotesize\color{muted}\textbf{\color{accent}Keywords:} Hepatitis B virus (HBV) \textbullet\ HLA class I immunopeptidome \textbullet\ TAPBPR \textbullet\ Peptide editing \textbullet\ CD8\textsuperscript{+} T-cell epitopes}\par
+\vspace{0.6em}
+{\color{accent}\hrule height 1.2pt}
+\vspace{0.5em}
+
+\tableofcontents
+\vspace{0.6em}
+{\color{rulegray}\hrule height 0.5pt}
+\vspace{0.8em}
+
+\section{MHC Class I Antigen Processing, Presentation, and Repertoire Selection}
+
+Cytotoxic Cluster of Differentiation 8-positive (CD8\textsuperscript{+}) T lymphocytes eliminate virally infected cells by recognizing short viral peptides displayed on cell-surface Major Histocompatibility Complex class I (MHC-I) molecules, termed Human Leukocyte Antigen (HLA) class I in humans. The MHC-I antigen processing and presentation pathway converts intracellular proteins into a curated surface immunopeptidome through sequential enzymatic and chaperone-mediated checkpoints (Neefjes et al., 2011; Rock et al., 2016).
+
+Intracellular viral and self-proteins, particularly defective ribosomal products, are tagged with ubiquitin and degraded by the cytosolic proteasome, or by the interferon-gamma (IFN-$\gamma$)-inducible immunoproteasome during inflammation, generating peptide fragments of 8--16 amino acids. These fragments are actively translocated into the endoplasmic reticulum (ER) lumen by the Transporter Associated with Antigen Processing (TAP), a heterodimeric adenosine triphosphate (ATP)-binding cassette transporter. Within the ER, N-terminally extended precursors are trimmed to optimal MHC-I lengths, typically 8--11 residues, by Endoplasmic Reticulum Aminopeptidase 1 and 2 (ERAP1/2).
+
+Simultaneously, nascent MHC-I heavy chains fold with beta-2-microglobulin ($\beta_2$m) and enter the Peptide-Loading Complex (PLC), which comprises TAP, tapasin, ERp57, and calreticulin. Tapasin bridges MHC-I to TAP and catalyzes peptide editing, accelerating the dissociation of low-affinity ligands so that high-affinity peptides stabilize the complex. A second, PLC-independent peptide editor, TAP-Binding Protein-Related (TAPBPR), operates in the ER and cis-Golgi (Hermann et al., 2015). TAPBPR performs additional quality control by displacing sub-optimal peptides and recruiting UDP-glucose:glycoprotein glucosyltransferase 1 (UGGT1) to reglucosylate peptide-receptive MHC-I molecules, recycling them back to the PLC. Stable peptide--MHC-I (pMHC-I) complexes then exit the ER via the Golgi apparatus to the plasma membrane.
+
+Each stage filters the final surface repertoire. Proteasomal cleavage establishes the peptide C-terminus, TAP selectively imports peptides bearing compatible N- and C-terminal motifs, ERAP1/2 enforces length constraints, polymorphic MHC-I binding grooves enforce allele-specific anchor residues, and tapasin together with TAPBPR kinetically bias presentation toward stable, structurally favored pMHC-I complexes (Figure~\ref{fig:mhc1-pathway}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_mhc1_pathway.pdf}
+    \caption{Sequential intracellular filtering bottlenecks in the MHC class I antigen processing and presentation pathway. Viral polypeptides undergo five selective checkpoints—proteasomal C-terminal cleavage, TAP-mediated ER translocation, ERAP1/2 length trimming, PLC/tapasin affinity editing, and PLC-independent TAPBPR/UGGT1 F-pocket and K22--D35 loop quality control (with UGGT1 reglucosylation recycling sub-optimal conformers back to the PLC)—prior to surface pMHC-I presentation.}
+    \label{fig:mhc1-pathway}
+\end{figure}
+
+\section{Experimental Identification and Validation of Novel HBV-Derived HLA Class I Peptides}
+
+Existing Hepatitis B Virus (HBV) epitope catalogues in the Immune Epitope Database (IEDB) are heavily skewed toward HLA-A*02:01, leaving populations in HBV-endemic African, South-East Asian, and Western Pacific regions underrepresented. Sinharay et al. (2026) addressed this gap using a single-allele immunopeptidomics pipeline designed to discover HBV peptides presented on under-studied HLA-B and HLA-C allotypes.
+
+To eliminate confounding background alleles, the authors first generated endogenous HLA-A, -B, and -C knock-out HeLa cells (HeLa HLA-ABC\textsuperscript{KO}) using Clustered Regularly Interspaced Short Palindromic Repeats / CRISPR-associated protein 9 (CRISPR/Cas9) transfection with locus-specific single-guide RNAs (sgRNAs), followed by puromycin selection and single-cell limiting dilution. Using lentiviral vectors (pHRSINcPPT-SGW) packaged in Human Embryonic Kidney 293T (HEK-293T) cells, HeLa HLA-ABC\textsuperscript{KO} lines were reconstituted with one individual HLA allotype, namely HLA-A*02:01, -B*08:01, -B*35:01, or -C*06:02, and subsequently transduced to express a single FLAG-tagged HBV protein: HBV surface antigen (HBsAg), polymerase (Pol), X protein (HBx), or core antigen (HBcAg). To broaden allelic coverage, parental HeLa cells endogenously expressing HLA-A*68:02, -B*15:03, and -C*12:03 were similarly transduced with individual HBV constructs, with IFN-$\gamma$ stimulation (200 U/mL for 48--72 hours) applied where indicated to enhance antigen processing.
+
+Total pMHC-I complexes were immunoprecipitated using the pan-HLA class I monoclonal antibody W6/32, and bound peptides were acid-eluted and sequenced by liquid chromatography--tandem mass spectrometry (LC-MS/MS). This workflow identified 28 novel HBV-derived peptides, including 22 presented on HLA-B*08:01, -B*15:03, -B*35:01, -C*06:02, and -C*12:03, substantially expanding the IEDB repertoire (Figure~\ref{fig:hla-hbv-distribution}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_hla_hbv_distribution.pdf}
+    \caption{Distribution of previously known (IEDB) versus newly identified HBV-derived peptides across seven HLA class I allotypes and viral source proteins from Sinharay et al.\ (2026), Tables 1 and 2. Bars left of zero indicate peptides previously catalogued for that HLA allotype in IEDB; bars right of zero indicate newly discovered or newly HLA-assigned peptides, color-coded by source protein (HBsAg, Pol, HBcAg; HBx $n = 0$), with hatched segments denoting peptides detected exclusively in $\mathrm{TAPBPR}^{\mathrm{KO}}$ cells.}
+    \label{fig:hla-hbv-distribution}
+\end{figure}
+
+HLA restriction was established through two complementary strategies. In reconstituted HeLa HLA-ABC\textsuperscript{KO} lines, single-allele expression provided direct experimental restriction. For multi-allele parental HeLa cells, and as a secondary quality-control filter restricting lengths to 8--12 amino acids, eluted sequences were annotated using the \textit{in silico} binding algorithms SYFPEITHI 1.0 and NetMHCpan 4.0. Finally, to confirm physical HLA binding independently of computational predictions, seven newly discovered peptides were synthesized with a fluorescent carboxytetramethylrhodamine (TAMRA) tag at a non-anchor position and assayed by flow cytometry on single-HLA-expressing cells, directly verifying specific surface binding.
+
+\section{Experimental Evidence That TAPBPR Shapes the HBV Immunopeptidome}
+
+Although TAPBPR was previously established as an editor of cellular self-peptides (Hermann et al., 2015), its influence on viral antigen presentation remained untested. To evaluate whether TAPBPR modulates the HBV immunopeptidome, Sinharay et al. (2026) compared parental HeLa cells expressing endogenous wild-type TAPBPR (TAPBPR\textsuperscript{WT}) against CRISPR/Cas9-generated TAPBPR knock-out HeLa cells (TAPBPR\textsuperscript{KO}), both expressing endogenous HLA-A*68:02, -B*15:03, and -C*12:03. Both lines were lentivirally transduced with individual HBV proteins, followed by W6/32 immunoprecipitation and LC-MS/MS immunopeptidomic profiling.
+
+Comparative analysis revealed clear qualitative and quantitative shifts in the viral peptide repertoire upon TAPBPR depletion. Most notably, TAPBPR\textsuperscript{KO} cells presented four additional novel HBV-derived peptides that were completely undetectable in TAPBPR\textsuperscript{WT} cells. For example, the Pol-derived peptides FTFSPTYKA (9-mer) and YKRETTHSASF (11-mer) were exclusively eluted from TAPBPR\textsuperscript{KO} cells. Conversely, other viral ligands exhibited distinct dependencies: FTAVTNFLL was presented independently of TAPBPR status, whereas DVSAAFYHL remained detectable in TAPBPR\textsuperscript{WT} cells, albeit at substantially reduced abundance compared with TAPBPR\textsuperscript{KO} cells.
+
+Critically, these data demonstrate that TAPBPR acts as a selective negative filter against specific viral peptides rather than uniformly suppressing viral presentation. Because HeLa cells express HLA-A*68:02, an HLA-A2 superfamily allotype with high intrinsic affinity for TAPBPR, alongside HLA-B*15:03 and -C*12:03, the observed repertoire remodeling aligns with established allotype-dependent TAPBPR binding preferences (Ilca et al., 2019). Nevertheless, because this screen relied on single-protein overexpression in cervical carcinoma (HeLa) cells rather than intact HBV infection in hepatocytes, the immunopeptidomics data establish that TAPBPR can edit viral ligands \textit{in situ}, while leaving the physiological magnitude in infected liver tissue to be verified.
+
+\section{Mechanistic Analysis of TAPBPR-Mediated Selection of Individual HBV Peptides}
+
+To move beyond correlative immunopeptidomics and test direct mechanistic editing, Sinharay et al. (2026) exploited a cell-surface peptide-exchange assay. Overexpressing TAPBPR in HeLa cells drives a proportion of TAPBPR to the plasma membrane, where it catalyzes the exchange of exogenously supplied, TAMRA-labeled HBV peptides onto cell-surface HLA-A*68:02, quantified by flow cytometry.
+
+The authors focused on three HLA-A*68:02-restricted HBV peptides from their dataset, each displaying high predicted binding affinity as measured by NetMHCpan half-maximal inhibitory concentration (IC\textsubscript{50}), summarized in Table~\ref{tab:tapbpr-peptides}. Despite all three being strong predicted binders, their behavior in the presence of TAPBPR diverged sharply: FTAVTNFLL presentation was TAPBPR-independent, FTFSPTYKA was abolished by TAPBPR, and DVSAAFYHL abundance was restricted by TAPBPR (Table~\ref{tab:tapbpr-peptides}; Figure~\ref{fig:affinity-vs-tapbpr}). In surface-exchange assays using fluorescently labeled DVSAAFK*HL, wild-type TAPBPR (TAPBPR\textsuperscript{WT}) actively blocked peptide loading onto HLA-A*68:02.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparison of predicted HLA-A*68:02 binding affinity and TAPBPR sensitivity for three key HBV Pol-derived peptides analyzed by Sinharay et al.\ (2026).}
+\label{tab:tapbpr-peptides}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Peptide Sequence} & \textbf{Predicted IC\textsubscript{50} (nM)} & \textbf{Presentation in TAPBPR\textsuperscript{WT}} & \textbf{TAPBPR Phenotype} \\
+\midrule
+\texttt{FTFSPTYKA} & 5.35 & Undetectable & Excluded by TAPBPR \\
+\texttt{FTAVTNFLL} & 6.50 & Maintained & TAPBPR-independent \\
+\texttt{DVSAAFYHL} & 16.50 & Reduced abundance & Restricted by TAPBPR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_affinity_vs_tapbpr.pdf}
+    \caption{Predicted HLA-A*68:02 binding affinity versus experimental TAPBPR survival for three HBV Pol 9-mer peptides. \textbf{(A)} NetMHCpan predicted $\mathrm{IC}_{50}$ values confirm all three peptides as strong binders ($< 50\,\mathrm{nM}$). \textbf{(B)} Paired LC-MS/MS presentation status in $\mathrm{TAPBPR}^{\mathrm{KO}}$ versus $\mathrm{TAPBPR}^{\mathrm{WT}}$ HeLa cells and surface peptide-exchange outcomes demonstrate that equilibrium affinity does not predict survival across TAPBPR editing.}
+    \label{fig:affinity-vs-tapbpr}
+\end{figure}
+
+To pinpoint the structural determinant of this selectivity, the authors tested mutations within the TAPBPR editing loop (residues K22--D35), a flexible region positioned adjacent to the MHC-I F-pocket that accommodates the peptide C-terminus (Ilca et al., 2018). Disrupting the editing loop altered the loading of DVSAAFK*HL and other tested HBV peptides, demonstrating that the K22--D35 loop directly mediates both peptide filtering and selective loading.
+
+Two key conclusions emerge from these findings. First, TAPBPR-mediated editing is not governed solely by equilibrium peptide affinity, as FTFSPTYKA possessed the strongest predicted HLA-A*68:02 affinity (5.35 nM) yet was completely excluded by TAPBPR. Second, selection depends on kinetic competition and structural compatibility between the peptide C-terminus, the MHC-I F-pocket, and the TAPBPR editing loop. Consequently, \textit{in silico} affinity predictors alone cannot reliably forecast which viral peptides survive intracellular editing.
+
+\section{Implications for CD8\textsuperscript{+} T-Cell Immunity and Future HBV Immunotherapies}
+
+Chronic HBV infection affects approximately 294 million people globally and drives hepatocellular carcinoma (HCC), yet current nucleos(t)ide analogues (NUCs) suppress viral replication without achieving functional cure. Because cytotoxic CD8\textsuperscript{+} T cells mediate natural HBV clearance (Bertoletti \& Ferrari, 2016), TAPBPR-driven remodeling of the viral immunopeptidome carries direct immunological consequences.
+
+By excluding specific high-affinity epitopes, such as FTFSPTYKA, and suppressing others, such as DVSAAFYHL, TAPBPR reshapes CD8\textsuperscript{+} T-cell immunodominance hierarchies and restricts epitope breadth. In an inflamed liver microenvironment where IFN-$\gamma$ upregulates TAPBPR, excessive filtering could mask otherwise immunogenic epitopes and facilitate viral immune escape, particularly in individuals carrying TAPBPR-sensitive HLA-A allotypes. Conversely, TAPBPR-mediated stabilization of selected pMHC-I complexes may sustain prolonged T-cell receptor (TCR) engagement, potentially improving T-cell priming, or, during chronic infection, accelerating CD8\textsuperscript{+} T-cell exhaustion.
+
+Three experimental priorities would translate these findings toward curative immunotherapies:
+
+\begin{enumerate}
+    \item \textbf{Functional T-cell validation:} Evaluate the immunogenicity of the 28 novel peptides, particularly the 22 HLA-B and -C epitopes, using \textit{ex vivo} IFN-$\gamma$ enzyme-linked immunospot (ELISpot), intracellular cytokine staining, and pMHC-I multimer assays on peripheral blood mononuclear cells (PBMCs) from acute-resolved versus chronic HBV patients across ethnically diverse cohorts.
+    \item \textbf{Physiological hepatocyte modelling:} Confirm endogenous presentation and TAPBPR editing in primary human hepatocytes or sodium taurocholate cotransporting polypeptide (NTCP)-expressing hepatoma cells (HepG2-NTCP) infected with authentic HBV, quantifying TAPBPR expression under basal and IFN-$\gamma$-stimulated conditions.
+    \item \textbf{Therapeutic epitope engineering:} Incorporate validated, TAPBPR-resistant HLA-B and -C epitopes into multi-epitope messenger RNA (mRNA) vaccines or TCR-engineered T-cell (TCR-T) therapies to ensure broad population coverage (Gehring \& Protzer, 2019), and investigate recombinant soluble TAPBPR as a reagent to exogenously load HBV peptides onto antigen-presenting cells to expand antiviral cytotoxic T-lymphocyte (CTL) repertoires.
+\end{enumerate}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\section*{References}
+
+\begingroup
+\small
+\setlength{\leftskip}{1.5em}
+\setlength{\parindent}{-1.5em}
+\setlength{\parskip}{0.35em}
+Bertoletti, A., \& Ferrari, C. (2016). Adaptive immunity in HBV infection. \textit{Journal of Hepatology}, 64(1), S71--S83.\par
+Gehring, A. J., \& Protzer, U. (2019). Targeting innate and adaptive immune responses to cure chronic HBV infection. \textit{Gastroenterology}, 156(2), 325--337.\par
+Hermann, C., van Hateren, A., Trautwein, N., Neerincx, A., Duriez, P. J., Stevanovi\'{c}, S., Elliott, T., Deane, J. E., \& Boyle, L. H. (2015). TAPBPR alters MHC class I peptide presentation by functioning as a peptide exchange catalyst. \textit{eLife}, 4, e09617.\par
+Ilca, F. T., Neerincx, A., Hermann, C., Marcu, A., Stevanovi\'{c}, S., Deane, J. E., \& Boyle, L. H. (2018). TAPBPR mediates peptide dissociation from MHC class I using a leucine lever. \textit{eLife}, 7, e40126.\par
+Ilca, F. T., Drexhage, L. Z., Brewin, G., Peacock, S., \& Boyle, L. H. (2019). Distinct polymorphisms in HLA class I molecules govern their susceptibility to peptide editing by TAPBPR. \textit{Cell Reports}, 29(6), 1621--1632.\par
+Neefjes, J., Jongsma, M. L. M., Paul, P., \& Bakke, O. (2011). Towards a systems understanding of MHC class I and MHC class II antigen presentation. \textit{Nature Reviews Immunology}, 11(12), 823--836.\par
+Rock, K. L., Reits, E., \& Neefjes, J. (2016). Present yourself! By MHC class I and MHC class II molecules. \textit{Trends in Immunology}, 37(11), 724--737.\par
+Sinharay, R., Nolan, D. S., Bauer, J., Neerincx, A., Walz, J. S., Gelson, W., Altenburg, A. F., \& Boyle, L. H. (2026). Identification of novel HLA class I-restricted hepatitis B virus peptides and their modulation by peptide editor TAPBPR. \textit{Frontiers in Immunology}, 17, 1892820. \url{https://doi.org/10.3389/fimmu.2026.1892820}\par
+\endgroup
+
+\end{document}
